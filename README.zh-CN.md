@@ -115,6 +115,7 @@ IDF_PATH=~/esp/esp-idf sh test/run.sh
 
 - [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel):继续用 Home Assistant 的话,同一块板子做它的触摸中控和摄像头。
 - [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope):双频 Wi-Fi 和 BLE 扫描仪。
+- [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a):同一块板子上的小智 AI 语音助手移植。
 - [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4):130 多个 ESP32-P4 开源项目。
 
 ## 许可
