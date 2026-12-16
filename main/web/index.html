@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P4 Home Hub</title>
+<style>
+body{margin:0;background:#0b1220;color:#e5e9f0;font:16px/1.4 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{color:#38bdf8;font-weight:500;margin:8px 0}
+h2{font-size:18px;font-weight:500;margin:28px 0 10px}
+.dim{color:#8793a8;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tile{background:#1b2740;border-radius:12px;padding:12px;position:relative;min-height:74px}
+.tile.on{background:#f59e0b;color:#1b1300}
+.tile.off{opacity:.55}
+.tile b{display:block;font-size:20px;font-weight:500;margin-top:10px}
+.tile.ctl{cursor:pointer}
+.x{position:absolute;right:8px;top:6px;background:none;border:0;color:inherit;opacity:.5;cursor:pointer;font-size:16px}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 6px;border-bottom:1px solid #26324a}
+select,input,button.b{background:#131c2e;color:#e5e9f0;border:1px solid #26324a;border-radius:8px;padding:8px;font:inherit}
+button.b{background:#38bdf8;color:#04121f;border:0;cursor:pointer}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+code{background:#131c2e;padding:2px 6px;border-radius:6px}
+</style>
+<main>
+<h1>P4 Home Hub</h1>
+<div class="dim" id="info">Loading...</div>
+
+<h2>Devices</h2>
+<div class="grid" id="devices"></div>
+<p class="dim" id="empty" hidden>No devices yet. Point your devices' MQTT settings at this hub and switch on
+Home Assistant discovery. They show up here by themselves.</p>
+
+<h2>Automations</h2>
+<table id="rules"></table>
+<form id="add">
+  When <select id="src"></select>
+  <select id="op"><option value="on">turns on</option><option value="off">turns off</option>
+    <option value="above">rises above</option><option value="below">falls below</option></select>
+  <input id="val" type="number" step="any" placeholder="value" style="width:90px" hidden>
+  then turn <select id="dst"></select>
+  <select id="turn"><option>on</option><option>off</option></select>
+  <button class="b">Add</button>
+</form>
+</main>
+<script>
+let state = {entities: [], rules: []};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nameOf = id => (state.entities.find(e => e.id === id) || {name: id + ' (missing)'}).name;
+const post = (url, body) => fetch(url, {method: 'POST', body}).then(load);
+const opText = {on: 'turns on', off: 'turns off', above: 'rises above', below: 'falls below'};
+
+function render() {
+  $('info').innerHTML = state.ip
+    ? `Wi-Fi <b>${esc(state.wifi)}</b> &middot; MQTT broker <code>${state.ip}:${state.mqtt_port}</code>`
+    : 'Offline';
+  $('empty').hidden = state.entities.length > 0;
+  $('devices').innerHTML = state.entities.map(e => {
+    const value = !e.available ? 'offline' : e.control ? (e.on ? 'ON' : 'OFF')
+      : e.type === 'binary_sensor' ? (e.on ? 'Yes' : 'No') : esc(e.state || '-') + ' ' + esc(e.unit);
+    return `<div class="tile ${e.on && e.control ? 'on' : ''} ${e.available ? '' : 'off'} ${e.control ? 'ctl' : ''}"
+      data-id="${esc(e.id)}" data-ctl="${e.control}">
+      <button class="x" title="Forget" data-forget="${esc(e.id)}">&times;</button>${esc(e.name)}<b>${value}</b></div>`;
+  }).join('');
+  $('rules').innerHTML = state.rules.map((r, i) =>
+    `<tr><td>When <b>${esc(nameOf(r.when))}</b> ${opText[r.is]}${r.is === 'above' || r.is === 'below' ? ' ' + r.value : ''},
+     turn <b>${esc(nameOf(r.then))}</b> ${r.turn}</td>
+     <td style="text-align:right"><button class="b" data-del="${i}">Delete</button></td></tr>`).join('');
+  const keep = [$('src').value, $('dst').value];
+  $('src').innerHTML = state.entities.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');
+  $('dst').innerHTML = state.entities.filter(e => e.control)
+    .map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('');
+  if (keep[0]) $('src').value = keep[0];
+  if (keep[1]) $('dst').value = keep[1];
+}
+function load() {
+  return fetch('/api/state').then(r => r.json()).then(s => { state = s; render(); }).catch(() => {});
+}
+document.addEventListener('click', ev => {
+  const t = ev.target;
+  if (t.dataset.forget) { post('/api/forget', t.dataset.forget); return; }
+  if (t.dataset.del) { state.rules.splice(+t.dataset.del, 1); post('/api/rules', JSON.stringify(state.rules)); return; }
+  const tile = t.closest('.tile');
+  if (tile && tile.dataset.ctl === 'true') post('/api/toggle', tile.dataset.id);
+});
+$('op').onchange = () => { $('val').hidden = !['above', 'below'].includes($('op').value); };
+$('add').onsubmit = ev => {
+  ev.preventDefault();
+  if (!$('src').value || !$('dst').value) return;
+  state.rules.push({when: $('src').value, is: $('op').value, value: +$('val').value || 0,
+                    then: $('dst').value, turn: $('turn').value});
+  post('/api/rules', JSON.stringify(state.rules));
+};
+load();
+setInterval(load, 2000);
+</script>
+</html>
