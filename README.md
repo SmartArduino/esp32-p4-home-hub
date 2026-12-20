@@ -114,6 +114,7 @@ Pull requests are welcome.
 
 - [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel): if you keep Home Assistant, a touch panel and camera for it on the same board.
 - [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope): dual-band Wi-Fi and BLE scanner.
+- [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel): an unofficial Mi Home (Mijia) touch panel for the same board, logged in by QR code from the Mi Home app.
 - [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a): the XiaoZhi AI voice assistant ported to the same board.
 - [esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi): camera-free activity recognition from 5 GHz Wi-Fi CSI, with inference on an ESP32-P4 (built for the Espressif Function EV Board).
 - [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4): 130+ open-source projects for the ESP32-P4.
