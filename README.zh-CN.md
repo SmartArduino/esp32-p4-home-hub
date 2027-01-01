@@ -121,6 +121,7 @@ IDF_PATH=~/esp/esp-idf sh test/run.sh
 - [esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi):用 5 GHz Wi-Fi CSI 做无摄像头的人体活动识别,ESP32-P4 本地推理(基于乐鑫 Function EV Board)。
 - [esp32-p4-live-voice](https://github.com/SmartArduino/esp32-p4-live-voice):用 OpenAI Live API 实时语音和画面对话,Wi-Fi 和 API Key 在网页上用蓝牙配置(非官方,还没有上板测试)。
 - [esp32-p4-cast](https://github.com/SmartArduino/esp32-p4-cast):无线投屏接收器,支持安卓手机镜像、浏览器共享电脑屏幕、照片,以及隔空播放和 DLNA 音乐(已编译通过,还没有上板测试)。
+- [esp32-p4-matter-panel](https://github.com/SmartArduino/esp32-p4-matter-panel):Matter 中控屏,用板上的摄像头扫码添加设备,在局域网内控制灯、窗帘、空调、门锁和传感器(已编译通过,还没有上板测试)。
 - [tessera-deck](https://github.com/SmartArduino/tessera-deck/tree/espp4-a):电脑的触摸快捷键面板,用 USB 连接(移植自 MIT 开源项目,已编译通过,还没有上板测试)。
 - [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4):130 多个 ESP32-P4 开源项目。
 
