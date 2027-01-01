@@ -119,6 +119,7 @@ IDF_PATH=~/esp/esp-idf sh test/run.sh
 - [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player):同一块板子上的触摸屏音乐播放器,播放 TF 卡里的 MP3 和 WAV,带封面和滚动歌词。
 - [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a):同一块板子上的小智 AI 语音助手移植。
 - [esp32-p4-wifi-csi](https://github.com/SmartArduino/esp32-p4-wifi-csi):用 5 GHz Wi-Fi CSI 做无摄像头的人体活动识别,ESP32-P4 本地推理(基于乐鑫 Function EV Board)。
+- [esp32-p4-live-voice](https://github.com/SmartArduino/esp32-p4-live-voice):用 OpenAI Live API 实时语音和画面对话,Wi-Fi 和 API Key 在网页上用蓝牙配置(非官方,还没有上板测试)。
 - [tessera-deck](https://github.com/SmartArduino/tessera-deck/tree/espp4-a):电脑的触摸快捷键面板,用 USB 连接(移植自 MIT 开源项目,已编译通过,还没有上板测试)。
 - [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4):130 多个 ESP32-P4 开源项目。
 
