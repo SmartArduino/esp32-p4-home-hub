@@ -21,6 +21,8 @@ It starts in seconds, draws about as much as a phone charger, and the whole firm
 
 > **Status:** builds cleanly with ESP-IDF v5.5.3. The device registry and the automation rules are covered by tests that run on a PC, and the web page was exercised in a browser against a mock API. The on-board test of this first version is still pending, so expect rough edges and please [report what you see](../../issues).
 
+**Board site:** [wiring and ESP-IDF setup](https://p4a.doit.am/en/docs/) · [pins and schematic](https://p4a.doit.am/en/hardware/) · [project page](https://p4a.doit.am/en/apps/hub/)
+
 ## What works with it
 
 Any device or bridge that publishes **Home Assistant MQTT discovery** messages, for example Zigbee2MQTT, ESPHome in MQTT mode, Tasmota with Home Assistant discovery enabled, and OpenMQTTGateway.

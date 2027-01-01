@@ -21,6 +21,8 @@ Home Assistant 很好,但它需要一台常开的电脑、一整套 Python 环�
 
 > **状态:** 已用 ESP-IDF v5.5.3 编译通过。设备注册和自动化规则有在电脑上运行的测试覆盖,网页界面在浏览器里对着模拟接口操作验证过。第一版的上板测试还没有做完,可能有问题,欢迎[反馈](../../issues)。
 
+**开发板资料站:** [接线和开发环境教程](https://p4a.doit.am/docs/) · [引脚和原理图](https://p4a.doit.am/hardware/) · [项目介绍](https://p4a.doit.am/apps/hub/)
+
 ## 能接什么设备
 
 所有会发布 **Home Assistant MQTT 自动发现**消息的设备或网桥,例如 Zigbee2MQTT、MQTT 模式的 ESPHome、打开了 Home Assistant 发现的 Tasmota、OpenMQTTGateway。
